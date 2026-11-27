@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feed-Feeling Activity | MMS 101 Digital Ethics Exhibition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 15%, #1e293b 0%, #0f172a 55%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Museum Glassmorphism Card */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 3D Card Flip Mechanics */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Subtle Mystery Shimmer on Face-Down Cards */
+    .mystery-card-surface {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      box-shadow:
+        0 20px 45px -12px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .flip-card:not(.flipped):hover .mystery-card-surface {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow:
+        0 28px 55px -12px rgba(14, 165, 233, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* Geometric Card Back Pattern */
+    .card-grid-pattern {
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Smooth Fade Transition Between Steps */
+    .step-section {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f43f5e 0%, #94a3b8 50%, #10b981 100%);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- Top Museum Exhibit Header Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Inline SVG Exhibit Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">MMS 101 • FrameVR Interactive Exhibit</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Feed-Feeling Activity</h1>
+        </div>
+      </div>
+
+      <!-- 4-Step Visitor Progress Stepper -->
+      <nav aria-label="Exhibit Progress" class="flex items-center gap-1.5 sm:gap-2">
+        <div id="pill-step-1" class="step-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition">
+          1. Blind Pick
+        </div>
+        <span class="text-slate-600 text-xs">→</span>
+        <div id="pill-step-2" class="step-pill px-2.5 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-500 border border-slate-800 transition">
+          2. Your Feed
+        </div>
+        <span class="text-slate-600 text-xs">→</span>
+        <div id="pill-step-3" class="step-pill px-2.5 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-500 border border-slate-800 transition">
+          3. Survey
+        </div>
+        <span class="text-slate-600 text-xs">→</span>
+        <div id="pill-step-4" class="step-pill px-2.5 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-500 border border-slate-800 transition">
+          4. Study Reveal
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Exhibit Stage -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ===================================================================== -->
+    <!-- STEP 1: THE BLIND PICK (Two Identical Face-Down Cards)                -->
+    <!-- ===================================================================== -->
+    <section id="step-1" class="step-section">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 mb-4">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+          Step 1 of 4 • Algorithmic Blind Assignment
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+          Pick One Card to Enter Your Feed
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Just like a real social media user, you do not get to see how the ranking algorithm filtered your News Feed beforehand. Choose either <strong class="text-white">FEED A</strong> or <strong class="text-white">FEED B</strong> below to lock in your experience.
+        </p>
+      </div>
+
+      <!-- Two Identical Face-Down Mystery Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-2xl mx-auto">
+        
+        <!-- Card #1 (FEED A) -->
+        <div class="perspective-1000 h-80 sm:h-96">
+          <button
+            id="card-btn-1"
+            type="button"
+            onclick="selectCard(1)"
+            class="flip-card w-full h-full text-left focus:outline-none focus:ring-4 focus:ring-sky-500/40 rounded-3xl cursor-pointer group"
+            aria-label="Select Feed A"
+          >
+            <div class="flip-card-inner">
+              <!-- Face-Down Mystery Front -->
+              <div class="flip-card-front mystery-card-surface card-grid-pattern p-6 sm:p-8 flex flex-col items-center justify-between text-center">
+                <div class="w-full flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>EXHIBIT #04</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-slate-300">HIDDEN WEIGHTS</span>
+                </div>
+
+                <div class="my-auto flex flex-col items-center">
+                  <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                    <svg class="w-10 h-10 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <rect x="3" y="4" width="18" height="16" rx="3" />
+                      <path d="M7 9h10M7 13h6M7 17h4" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-400 mb-1">Algorithmic Stream</span>
+                  <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">FEED A</h3>
+                  <p class="text-xs text-slate-400 mt-2 max-w-[200px]">7 curated posts • Emotional ratio concealed</p>
+                </div>
+
+                <div class="w-full py-2.5 px-4 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
+                  Tap to Lock In Feed A →
+                </div>
+              </div>
+
+              <!-- Flipped Confirmation Back -->
+              <div class="flip-card-back bg-gradient-to-br from-sky-600 to-indigo-700 p-8 flex flex-col items-center justify-center text-center border border-sky-300/40">
+                <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-4">
+                  <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-100">Assignment Locked</span>
+                <h3 class="text-2xl font-extrabold text-white mt-1">Generating Feed A...</h3>
+                <p class="text-xs text-sky-100/90 mt-2">Applying silent feed ranking filter</p>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Card #2 (FEED B) -->
+        <div class="perspective-1000 h-80 sm:h-96">
+          <button
+            id="card-btn-2"
+            type="button"
+            onclick="selectCard(2)"
+            class="flip-card w-full h-full text-left focus:outline-none focus:ring-4 focus:ring-sky-500/40 rounded-3xl cursor-pointer group"
+            aria-label="Select Feed B"
+          >
+            <div class="flip-card-inner">
+              <!-- Face-Down Mystery Front (Visually Identical to Feed A) -->
+              <div class="flip-card-front mystery-card-surface card-grid-pattern p-6 sm:p-8 flex flex-col items-center justify-between text-center">
+                <div class="w-full flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>EXHIBIT #04</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-slate-300">HIDDEN WEIGHTS</span>
+                </div>
+
+                <div class="my-auto flex flex-col items-center">
+                  <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                    <svg class="w-10 h-10 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <rect x="3" y="4" width="18" height="16" rx="3" />
+                      <path d="M7 9h10M7 13h6M7 17h4" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-[0.22em] text-sky-400 mb-1">Algorithmic Stream</span>
+                  <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">FEED B</h3>
+                  <p class="text-xs text-slate-400 mt-2 max-w-[200px]">7 curated posts • Emotional ratio concealed</p>
+                </div>
+
+                <div class="w-full py-2.5 px-4 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold group-hover:bg-sky-500 group-hover:text-slate-950 transition-colors">
+                  Tap to Lock In Feed B →
+                </div>
+              </div>
+
+              <!-- Flipped Confirmation Back -->
+              <div class="flip-card-back bg-gradient-to-br from-sky-600 to-indigo-700 p-8 flex flex-col items-center justify-center text-center border border-sky-300/40">
+                <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-4">
+                  <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-100">Assignment Locked</span>
+                <h3 class="text-2xl font-extrabold text-white mt-1">Generating Feed B...</h3>
+                <p class="text-xs text-sky-100/90 mt-2">Applying silent feed ranking filter</p>
+              </div>
+            </div>
+          </button>
+        </div>
+
+      </div>
+
+      <p class="text-center text-xs text-slate-400 mt-6">
+        Both cards appear identical on the outside—only after completing the feed and survey will the experimental condition be revealed.
+      </p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 2: THE CURATED SOCIAL FEED (7 Realistic Posts)                   -->
+    <!-- ===================================================================== -->
+    <section id="step-2" class="step-section hidden">
+      <div class="max-w-xl mx-auto">
+        <!-- Feed Context Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-3">
+          <div class="flex items-center gap-2.5">
+            <span id="assigned-feed-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+              FEED A
+            </span>
+            <span class="text-xs sm:text-sm text-slate-300">Read through all 7 posts as you normally would.</span>
+          </div>
+          <span class="text-xs font-mono text-slate-400">7 Posts</span>
+        </div>
+
+        <!-- Simulated Mobile/Tablet Social Feed Container -->
+        <div class="bg-[#F0F2F5] text-slate-900 rounded-3xl shadow-2xl border border-slate-300/30 overflow-hidden">
+          <!-- Simulated App Top Bar -->
+          <div class="bg-white px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-[#1877F2] flex items-center justify-center text-white font-extrabold text-lg">
+                f
+              </div>
+              <span class="font-extrabold text-lg tracking-tight text-[#1877F2]">News Feed</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Top Stories
+            </div>
+          </div>
+
+          <!-- Feed Posts Stream -->
+          <div id="feed-posts-container" class="p-3 sm:p-4 space-y-3.5">
+            <!-- Injected dynamically via JS based on Card #1 or Card #2 -->
+          </div>
+
+          <!-- Bottom CTA Inside Feed Footer -->
+          <div class="bg-white border-t border-slate-200 p-4 sm:p-5 text-center">
+            <p class="text-xs text-slate-500 mb-3">You've reached the end of your curated stream.</p>
+            <button
+              type="button"
+              onclick="goToStep(3)"
+              class="w-full py-3.5 px-5 rounded-2xl bg-[#1877F2] hover:bg-blue-600 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition cursor-pointer"
+            >
+              I've Finished Reading — Proceed to Quick Survey →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 3: THE POST-FEED SURVEY                                          -->
+    <!-- ===================================================================== -->
+    <section id="step-3" class="step-section hidden">
+      <div class="max-w-2xl mx-auto glass-panel rounded-3xl p-6 sm:p-10">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-3">
+            Step 3 of 4 • Post-Exposure Check-In
+          </span>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-white leading-snug">
+            After reading those posts and comments, are you most likely to share something good about your day?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">
+            Answer honestly based on how that feed just made you feel.
+          </p>
+        </div>
+
+        <!-- Survey Multiple Choice Options -->
+        <div id="survey-options" class="space-y-3 mb-7" role="radiogroup" aria-label="Sharing likelihood">
+          <button
+            type="button"
+            onclick="selectSurveyOption('yes', this)"
+            class="survey-option-btn w-full text-left p-4 rounded-2xl border border-slate-700/90 bg-slate-900/70 hover:border-emerald-400/60 hover:bg-slate-800/80 transition flex items-start gap-3.5 cursor-pointer"
+          >
+            <span class="option-radio mt-0.5 w-5 h-5 rounded-full border-2 border-slate-500 flex items-center justify-center shrink-0"></span>
+            <div>
+              <span class="block font-bold text-sm sm:text-base text-white">Yes, definitely</span>
+              <span class="block text-xs sm:text-sm text-slate-400 mt-0.5">I feel upbeat and want to share good news or something positive.</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectSurveyOption('maybe', this)"
+            class="survey-option-btn w-full text-left p-4 rounded-2xl border border-slate-700/90 bg-slate-900/70 hover:border-sky-400/60 hover:bg-slate-800/80 transition flex items-start gap-3.5 cursor-pointer"
+          >
+            <span class="option-radio mt-0.5 w-5 h-5 rounded-full border-2 border-slate-500 flex items-center justify-center shrink-0"></span>
+            <div>
+              <span class="block font-bold text-sm sm:text-base text-white">Maybe / Neutral</span>
+              <span class="block text-xs sm:text-sm text-slate-400 mt-0.5">My mood didn't really change either way.</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="selectSurveyOption('no', this)"
+            class="survey-option-btn w-full text-left p-4 rounded-2xl border border-slate-700/90 bg-slate-900/70 hover:border-rose-400/60 hover:bg-slate-800/80 transition flex items-start gap-3.5 cursor-pointer"
+          >
+            <span class="option-radio mt-0.5 w-5 h-5 rounded-full border-2 border-slate-500 flex items-center justify-center shrink-0"></span>
+            <div>
+              <span class="block font-bold text-sm sm:text-base text-white">No, not really</span>
+              <span class="block text-xs sm:text-sm text-slate-400 mt-0.5">I feel drained, worried, or less inclined to post something positive.</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Optional Mood Scale & Status Draft Simulation -->
+        <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-5 mb-7">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-2">
+              <span class="text-slate-300">Current Mood Meter (Optional)</span>
+              <span id="mood-score-label" class="text-sky-400 font-bold">5 / 10 — Neutral</span>
+            </div>
+            <input
+              id="mood-slider"
+              type="range"
+              min="1"
+              max="10"
+              value="5"
+              oninput="updateMoodLabel(this.value)"
+              class="w-full cursor-pointer"
+            />
+            <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+              <span>1 • Heavy / Low</span>
+              <span>5 • Neutral</span>
+              <span>10 • Uplifted / Energized</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="reflection-input" class="block text-xs font-semibold text-slate-300 mb-1.5">
+              Optional: What would you post right now? <span class="text-slate-500 font-normal">(Simulates the 2014 study's word-emotion analysis)</span>
+            </label>
+            <input
+              id="reflection-input"
+              type="text"
+              maxlength="160"
+              placeholder="e.g., 'Grateful for a quiet afternoon...' or 'Ang daming nakakastress today...'"
+              class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
+            />
+          </div>
+        </div>
+
+        <!-- Validation Inline Notice -->
+        <p id="survey-error" class="hidden text-xs font-semibold text-rose-400 mb-3">
+          Please select one of the three options above before revealing the study results.
+        </p>
+
+        <button
+          type="button"
+          onclick="submitSurvey()"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-sky-500/20 transition cursor-pointer"
+        >
+          Submit & Reveal the Experiment →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 4: THE REVEAL & CORRELATION WITH THE 2014 FACEBOOK STUDY         -->
+    <!-- ===================================================================== -->
+    <section id="step-4" class="step-section hidden space-y-6">
+      
+      <!-- Top Reveal Banner -->
+      <div id="reveal-banner" class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-sky-400">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30">
+            Step 4 of 4 • Experimental Debriefing
+          </span>
+          <span id="reveal-card-tag" class="text-xs font-mono font-bold px-3 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">
+            YOU PICKED: CARD #1 (FEED A)
+          </span>
+        </div>
+        <h2 id="reveal-condition-title" class="text-2xl sm:text-3xl font-extrabold text-white">
+          Negativity-Reduced Condition (5 Positive : 2 Negative)
+        </h2>
+        <p id="reveal-condition-desc" class="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">
+          Your feed was algorithmically tilted toward celebratory milestones and uplifting updates—mirroring the experimental group in Facebook's 2014 study where negative posts were filtered down.
+        </p>
+      </div>
+
+      <!-- Side-by-Side Comparison: Your Activity vs. 2014 PNAS Study -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Left Column: Visitor's Response & Live Exhibit Trend Bars -->
+        <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              Part A • Your Exhibit Response
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mb-4">
+              How Your Feed Influenced You
+            </h3>
+
+            <!-- Visitor Choice Summary Card -->
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 mb-5 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Your Survey Answer:</span>
+                <span id="summary-answer-badge" class="font-bold text-white px-2.5 py-0.5 rounded-full bg-slate-800">Yes, definitely</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">Post-Feed Mood Score:</span>
+                <span id="summary-mood-score" class="font-bold text-sky-400">5 / 10</span>
+              </div>
+              <div id="summary-reflection-box" class="hidden pt-2 border-t border-slate-800">
+                <span class="block text-[11px] text-slate-400 mb-1">Your Simulated Status Update & Sentiment Scan:</span>
+                <p id="summary-reflection-text" class="text-xs italic text-slate-200 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80"></p>
+                <p id="summary-sentiment-tag" class="text-[11px] font-semibold text-emerald-400 mt-1.5"></p>
+              </div>
+            </div>
+
+            <!-- Gallery Visitor Comparison Bars (Baseline + Live Session Updates) -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Exhibit Visitors Likely to Share Good News</h4>
+                <span class="text-[11px] text-slate-400">Gallery Trend</span>
+              </div>
+
+              <div class="space-y-3.5 bg-slate-950/50 p-4 rounded-2xl border border-slate-800/80">
+                <!-- Card #1 Bar -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-semibold text-emerald-300">Card #1 (5 Positive : 2 Negative)</span>
+                    <span id="bar-card1-pct" class="font-bold text-emerald-300">74%</span>
+                  </div>
+                  <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="bar-card1-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-700" style="width: 74%"></div>
+                  </div>
+                </div>
+
+                <!-- Card #2 Bar -->
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-semibold text-rose-300">Card #2 (5 Negative : 2 Positive)</span>
+                    <span id="bar-card2-pct" class="font-bold text-rose-300">29%</span>
+                  </div>
+                  <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="bar-card2-fill" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-700" style="width: 29%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id="correlation-takeaway" class="text-xs text-slate-300 bg-sky-500/10 border border-sky-400/20 rounded-xl p-3 mt-4 leading-relaxed">
+            Notice the pattern: even without direct interaction, the emotional tone of the posts placed at the top of your feed nudges what you feel motivated to share next.
+          </p>
+        </div>
+
+        <!-- Right Column: The 2014 Facebook Study Findings -->
+        <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Part B • The 2014 PNAS Study Correlation
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2">
+              Kramer, Guillory, & Hancock (2014)
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">
+              <em>"Experimental evidence of massive-scale emotional contagion through social networks"</em> — Proceedings of the National Academy of Sciences (PNAS)
+            </p>
+
+            <!-- Study Key Metrics -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+                <span class="block text-xl sm:text-2xl font-extrabold text-white">689,003</span>
+                <span class="text-[11px] text-slate-400">Facebook users secretly tested for 1 week (Jan 2012)</span>
+              </div>
+              <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+                <span class="block text-xl sm:text-2xl font-extrabold text-sky-400">0 Cues</span>
+                <span class="text-[11px] text-slate-400">Zero in-person or nonverbal contact needed for contagion</span>
+              </div>
+            </div>
+
+            <!-- Parallel Conditions Breakdown -->
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-2xl bg-emerald-950/35 border border-emerald-500/30">
+                <span class="font-bold text-emerald-300 block mb-1">1. When Negative Posts Were Reduced (Like Card #1):</span>
+                <p class="text-slate-300 text-xs leading-relaxed">
+                  Users subsequently wrote a <strong>higher percentage of positive words</strong> and a <strong>lower percentage of negative words</strong> in their own status updates.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-rose-950/35 border border-rose-500/30">
+                <span class="font-bold text-rose-300 block mb-1">2. When Positive Posts Were Reduced (Like Card #2):</span>
+                <p class="text-slate-300 text-xs leading-relaxed">
+                  The exact opposite occurred: users produced <strong>fewer positive words</strong> and <strong>more negative words</strong>—proving emotions spread purely through algorithmic feed curation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+            <strong>Core Scientific Finding:</strong> Online social networks do not merely reflect our moods—their ranking algorithms actively shape emotional states at population scale.
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated Museum Placard: Why This Was an Ethical Controversy -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-amber-500/30 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-amber-950/20">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Exhibit Placard • Digital & Research Ethics</span>
+            <h3 class="text-lg sm:text-2xl font-extrabold text-white">Why This Was an Ethical Controversy</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+          <!-- Pillar 1 -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs font-extrabold text-amber-400 mb-1.5">01. NO INFORMED CONSENT</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              689,003 users were enrolled without explicit opt-in, awareness, or post-study debriefing. Researchers relied on Facebook's dense, click-through Terms of Service—violating the ethical standard that consent must be clear, specific, and voluntary.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs font-extrabold text-amber-400 mb-1.5">02. BYPASSED IRB SAFEGUARDS</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Because Facebook engineers ran the feed manipulation internally before Cornell University researchers analyzed the resulting dataset, standard Institutional Review Board (IRB) human-subjects protections and risk assessments were sidestepped.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs font-extrabold text-amber-400 mb-1.5">03. ASYMMETRICAL POWER</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Silent interface and ranking changes can nudge human emotions at massive scale without users realizing their mood is being engineered—raising urgent questions about dark patterns, mental health, and algorithmic transparency.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Controls: Try the Other Card -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
+        <div class="text-center sm:text-left">
+          <p class="text-sm font-bold text-white">Want to experience the opposite experimental condition?</p>
+          <p id="other-card-hint" class="text-xs text-slate-400 mt-0.5">Reset the exhibit and pick the other face-down card to compare both feeds.</p>
+        </div>
+        <button
+          type="button"
+          onclick="resetExhibit()"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset / Try the Other Card
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATASET: Curated Posts for Card #1 (5 Pos / 2 Neg) & Card #2 (5 Neg / 2 Pos)
+    // =========================================================================
+    const POST_LIBRARY = {
+      pos1: {
+        id: "pos1",
+        valence: "positive",
+        author: "Miguel Angelo Santos",
+        initials: "MS",
+        avatarBg: "bg-blue-600",
+        location: "Makati City",
+        time: "24 mins ago",
+        text: "GOT THE JOB! 🎉 After 3 months of applying, I start Monday. Thank you sa mga nagpapalakas ng loob ko!",
+        likes: 264,
+        commentsCount: 41,
+        topComment: { name: "Clarissa Reyes", text: "Deserve!! Libre naman dyan sa Monday! 🥳🙌" }
+      },
+      pos2: {
+        id: "pos2",
+        valence: "positive",
+        author: "Bianca Camille Soriano",
+        initials: "BS",
+        avatarBg: "bg-amber-600",
+        location: "Quezon City",
+        time: "1 hr ago",
+        text: "300 handmade candles SOLD this season! 🕯️✨ And 2 more weddings booked before the year ends. Thank you to everyone who supported our small shop. We couldn't have done it without you! 💛",
+        likes: 189,
+        commentsCount: 27,
+        topComment: { name: "Ate Mylene", text: "So proud of your small business! Order ulit ako next week 🕯️💛" }
+      },
+      pos3: {
+        id: "pos3",
+        valence: "positive",
+        author: "Alyssa Nicole Mendoza",
+        initials: "AM",
+        avatarBg: "bg-pink-600",
+        location: "Pasig City",
+        time: "2 hrs ago",
+        text: "Best birthday ever!! 🎂📱 I FINALLY got the iPhone I've been wanting for so long. Thank you Mama and Papa, and thank you everyone for the greetings! 💛",
+        likes: 312,
+        commentsCount: 64,
+        topComment: { name: "Rica Mae", text: "Happy birthday sis!! Picture agad gamit ang new phone! 📸✨" }
+      },
+      pos4: {
+        id: "pos4",
+        valence: "positive",
+        author: "Paolo & Bea Ramirez",
+        initials: "PR",
+        avatarBg: "bg-emerald-600",
+        location: "Marikina City",
+        time: "3 hrs ago",
+        text: "Update: our little Biscuit recovered from parvo and came home today 🐾 Thank you to the vet team and everyone who helped. So happy! 🙏💛",
+        likes: 428,
+        commentsCount: 53,
+        topComment: { name: "Doc Raymond", text: "Welcome home Biscuit! Keep drinking water and resting little buddy 🐶" }
+      },
+      pos5: {
+        id: "pos5",
+        valence: "positive",
+        author: "Denise Gabrielle Cruz",
+        initials: "DC",
+        avatarBg: "bg-indigo-600",
+        location: "Los Baños, Laguna",
+        time: "5 hrs ago",
+        text: "We made it, Batch 2026! 🥳🎓 Thank you to our teachers and families. On to the next chapter!",
+        likes: 519,
+        commentsCount: 88,
+        topComment: { name: "Tita Lorna", text: "Congratulations Batch 2026! Sulit lahat ng puyat niyo! 🎓💐" }
+      },
+      neg1: {
+        id: "neg1",
+        valence: "negative",
+        author: "Maricel Dizon-Pascual",
+        initials: "MD",
+        avatarBg: "bg-slate-700",
+        location: "Malolos, Bulacan",
+        time: "42 mins ago",
+        text: "💔 Papa 🕊️🕯️ Miss na miss na kita today. Salamat sa lahat ng dumalaw at nakiramay. 💔",
+        likes: 341,
+        commentsCount: 72,
+        topComment: { name: "Ninang Beth", text: "Mahigpit na yakap inaanak. Nandito lang kami palagi para sa inyo. 🕊️🙏" }
+      },
+      neg2: {
+        id: "neg2",
+        valence: "negative",
+        author: "Renz Patrick Ocampo",
+        initials: "RO",
+        avatarBg: "bg-red-700",
+        location: "Manila",
+        time: "1 hr ago",
+        text: "Lost my wallet on the jeep today. IDs, cash, everything. 😩 Yung pila sa pagkuha ng bagong IDs ang pinakamasaklap. Channeling my inner Pokwang! 😩",
+        likes: 215,
+        commentsCount: 49,
+        topComment: { name: "Gelo Navarro", text: "Pa-notaryo ka na agad ng Affidavit of Loss bukas bro para safe." }
+      },
+      neg3: {
+        id: "neg3",
+        valence: "negative",
+        author: "Kenji Rafael Magbanua",
+        initials: "KM",
+        avatarBg: "bg-amber-700",
+        location: "Sampaloc, Manila",
+        time: "2 hrs ago",
+        text: "Enrollment system crashed on the last day?!! Late kung late sa pag-eenroll! Great job Admin. 🙄 #universityofsablay",
+        likes: 487,
+        commentsCount: 112,
+        topComment: { name: "Trisha Mae", text: "Kanina pa ako nagre-refresh 504 Gateway Timeout pa rin 😭💀" }
+      },
+      neg4: {
+        id: "neg4",
+        valence: "negative",
+        author: "Clarisse & Noel Evangelista",
+        initials: "CE",
+        avatarBg: "bg-teal-800",
+        location: "Cebu City",
+        time: "4 hrs ago",
+        text: "Our little Anna, only 7, has been diagnosed with a brain tumor. 😢 Please keep us in your prayers. Kailangan namin ng lakas ngayon. 🙏",
+        likes: 690,
+        commentsCount: 164,
+        topComment: { name: "Tita Baby", text: "Praying hard for baby Anna's complete healing! Stay strong 🙏❤️" }
+      },
+      neg5: {
+        id: "neg5",
+        valence: "negative",
+        author: "Katrina Mae Villareal",
+        initials: "KV",
+        avatarBg: "bg-cyan-800",
+        location: "Brgy. Maligaya Heights",
+        time: "5 hrs ago",
+        text: "BAHA! 🌊 Lagpas-tao na ang tubig sa Brgy. Maligaya Heights. Nananawagan po ang barangay ng tulong para sa mga nasalanta. Mag-ingat po tayong lahat. 🙏",
+        likes: 812,
+        commentsCount: 193,
+        topComment: { name: "Mark Anthony", text: "Up!! Sharing for visibility. Sana makarating agad ang rescue boats." }
+      }
+    };
+
+    // Naturally interwoven feed order for each experimental condition
+    const FEED_CONFIGS = {
+      1: {
+        cardLabel: "CARD #1 (FEED A)",
+        conditionName: "Negativity-Reduced Condition (5 Positive : 2 Negative)",
+        conditionSummary:
+          "Your feed was algorithmically tilted toward celebratory milestones and uplifting updates—mirroring the experimental group in Facebook's 2014 study where negative posts were filtered down.",
+        postOrder: ["pos1", "pos2", "neg1", "pos3", "pos4", "neg2", "pos5"]
+      },
+      2: {
+        cardLabel: "CARD #2 (FEED B)",
+        conditionName: "Positivity-Reduced Condition (5 Negative : 2 Positive)",
+        conditionSummary:
+          "Your feed was algorithmically tilted toward distressing news, grief, and daily frustrations—mirroring the experimental group in Facebook's 2014 study where positive posts were filtered down.",
+        postOrder: ["neg1", "neg3", "pos3", "neg4", "neg2", "pos1", "neg5"]
+      }
+    };
+
+    // State management
+    let selectedCard = null;
+    let likedPosts = {};
+    let selectedSurveyAnswer = null;
+
+    // Simulated baseline + session tallies for the Exhibit Visitor Trend Bars
+    const exhibitStats = {
+      1: { total: 42, yes: 31 }, // ~74% baseline
+      2: { total: 41, yes: 12 }  // ~29% baseline
+    };
+
+    // =========================================================================
+    // STEP 1: SELECT & FLIP MYSTERY CARD
+    // =========================================================================
+    function selectCard(cardNumber) {
+      if (selectedCard !== null) return; // Lock in single choice
+      selectedCard = cardNumber;
+      likedPosts = {};
+
+      const chosenCardEl = document.getElementById(`card-btn-${cardNumber}`);
+      const otherCardEl = document.getElementById(`card-btn-${cardNumber === 1 ? 2 : 1}`);
+
+      chosenCardEl.classList.add("flipped");
+      otherCardEl.style.opacity = "0.35";
+      otherCardEl.style.pointerEvents = "none";
+
+      setTimeout(() => {
+        renderFeed(cardNumber);
+        goToStep(2);
+      }, 950);
+    }
+
+    // =========================================================================
+    // STEP 2: RENDER CURATED 7-POST FEED
+    // =========================================================================
+    function renderFeed(cardNumber) {
+      const config = FEED_CONFIGS[cardNumber];
+      const container = document.getElementById("feed-posts-container");
+      const badge = document.getElementById("assigned-feed-badge");
+
+      badge.textContent = cardNumber === 1 ? "FEED A" : "FEED B";
+
+      container.innerHTML = config.postOrder
+        .map((postKey) => {
+          const post = POST_LIBRARY[postKey];
+          const isLiked = Boolean(likedPosts[post.id]);
+          const displayLikes = post.likes + (isLiked ? 1 : 0);
+
+          return `
+            <article class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
+              <!-- Post Header -->
+              <div class="p-4 pb-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full ${post.avatarBg} text-white font-bold text-sm flex items-center justify-center shrink-0">
+                    ${post.initials}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-slate-900 leading-tight">${post.author}</h3>
+                    <div class="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
+                      <span>${post.time}</span>
+                      <span>•</span>
+                      <span>${post.location}</span>
+                      <span>•</span>
+                      <span title="Public Post">🌐</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="text-slate-400 text-sm font-bold px-2">•••</span>
+              </div>
+
+              <!-- Post Body Text -->
+              <div class="px-4 pb-3">
+                <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">${post.text}</p>
+              </div>
+
+              <!-- Reaction Summary Bar -->
+              <div class="px-4 py-2 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#1877F2] text-white text-[10px]">👍</span>
+                  <span id="like-count-${post.id}" class="font-medium text-slate-600">${displayLikes}</span>
+                </div>
+                <span>${post.commentsCount} comments</span>
+              </div>
+
+              <!-- Interactive Like / React Row -->
+              <div class="px-3 py-1 border-t border-slate-100 grid grid-cols-2 gap-1 text-xs font-semibold text-slate-600">
+                <button
+                  type="button"
+                  id="like-btn-${post.id}"
+                  onclick="toggleLike('${post.id}')"
+                  class="py-2 rounded-xl hover:bg-slate-100 flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                    isLiked ? "text-[#1877F2] bg-blue-50/70" : ""
+                  }"
+                >
+                  <span>${isLiked ? "👍 Liked" : "👍 Like"}</span>
+                </button>
+                <div class="py-2 rounded-xl text-slate-400 flex items-center justify-center gap-1.5 select-none">
+                  <span>💬 Comment</span>
+                </div>
+              </div>
+
+              <!-- Sample Realistic Comment -->
+              <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex items-start gap-2">
+                <div class="w-6 h-6 rounded-full bg-slate-300 text-slate-700 font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                  ${post.topComment.name.charAt(0)}
+                </div>
+                <div class="bg-white border border-slate-200/80 rounded-2xl px-3 py-1.5 text-xs">
+                  <span class="font-bold text-slate-800 block">${post.topComment.name}</span>
+                  <span class="text-slate-700">${post.topComment.text}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleLike(postId) {
+      likedPosts[postId] = !likedPosts[postId];
+      const post = POST_LIBRARY[postId];
+      const countEl = document.getElementById(`like-count-${postId}`);
+      const btnEl = document.getElementById(`like-btn-${postId}`);
+
+      if (countEl && btnEl && post) {
+        const isLiked = likedPosts[postId];
+        countEl.textContent = post.likes + (isLiked ? 1 : 0);
+        btnEl.innerHTML = `<span>${isLiked ? "👍 Liked" : "👍 Like"}</span>`;
+        if (isLiked) {
+          btnEl.classList.add("text-[#1877F2]", "bg-blue-50/70");
+        } else {
+          btnEl.classList.remove("text-[#1877F2]", "bg-blue-50/70");
+        }
+      }
+    }
+
+    // =========================================================================
+    // STEP 3: SURVEY INTERACTIONS
+    // =========================================================================
+    function selectSurveyOption(value, btnEl) {
+      selectedSurveyAnswer = value;
+      document.getElementById("survey-error").classList.add("hidden");
+
+      document.querySelectorAll(".survey-option-btn").forEach((btn) => {
+        btn.classList.remove("border-sky-400", "bg-sky-950/40", "ring-2", "ring-sky-400/30");
+        btn.classList.add("border-slate-700/90", "bg-slate-900/70");
+        const radio = btn.querySelector(".option-radio");
+        radio.innerHTML = "";
+        radio.classList.remove("border-sky-400");
+        radio.classList.add("border-slate-500");
+      });
+
+      btnEl.classList.remove("border-slate-700/90", "bg-slate-900/70");
+      btnEl.classList.add("border-sky-400", "bg-sky-950/40", "ring-2", "ring-sky-400/30");
+      const activeRadio = btnEl.querySelector(".option-radio");
+      activeRadio.classList.remove("border-slate-500");
+      activeRadio.classList.add("border-sky-400");
+      activeRadio.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>';
+    }
+
+    function updateMoodLabel(val) {
+      const num = parseInt(val, 10);
+      let desc = "Neutral";
+      if (num <= 3) desc = "Heavy / Drained";
+      else if (num === 4) desc = "Slightly Low";
+      else if (num === 5) desc = "Neutral";
+      else if (num <= 7) desc = "Slightly Upbeat";
+      else desc = "Uplifted / Positive";
+
+      document.getElementById("mood-score-label").textContent = `${num} / 10 — ${desc}`;
+    }
+
+    function analyzeSimulatedStatus(text) {
+      const positiveWords = ["happy", "grateful", "thank", "good", "great", "blessed", "proud", "excited", "love", "salamat", "masaya", "congrats", "yay", "hope", "win"];
+      const negativeWords = ["sad", "stress", "tired", "drained", "worried", "anxious", "bad", "hate", "hirap", "pagod", "lungkot", "baha", "lost", "crash", "pray", "cry"];
+      const lower = text.toLowerCase();
+
+      let posHits = 0;
+      let negHits = 0;
+      positiveWords.forEach((w) => { if (lower.includes(w)) posHits++; });
+      negativeWords.forEach((w) => { if (lower.includes(w)) negHits++; });
+
+      if (posHits > negHits) return "Simulated Linguistic Scan: Positive emotional framing detected (matches high-positivity feed contagion).";
+      if (negHits > posHits) return "Simulated Linguistic Scan: Negative/worried emotional framing detected (matches high-negativity feed contagion).";
+      return "Simulated Linguistic Scan: Balanced or neutral emotional framing detected.";
+    }
+
+    function submitSurvey() {
+      if (!selectedSurveyAnswer) {
+        document.getElementById("survey-error").classList.remove("hidden");
+        return;
+      }
+
+      // Record visitor response in live exhibit session stats
+      exhibitStats[selectedCard].total += 1;
+      if (selectedSurveyAnswer === "yes") {
+        exhibitStats[selectedCard].yes += 1;
+      }
+
+      populateRevealDashboard();
+      goToStep(4);
+    }
+
+    // =========================================================================
+    // STEP 4: POPULATE REVEAL & CORRELATION DASHBOARD
+    // =========================================================================
+    function populateRevealDashboard() {
+      const config = FEED_CONFIGS[selectedCard];
+      const moodVal = document.getElementById("mood-slider").value;
+      const reflectionText = document.getElementById("reflection-input").value.trim();
+
+      // Reveal Header Banner
+      document.getElementById("reveal-card-tag").textContent = `YOU PICKED: ${config.cardLabel}`;
+      document.getElementById("reveal-condition-title").textContent = config.conditionName;
+      document.getElementById("reveal-condition-desc").textContent = config.conditionSummary;
+
+      const banner = document.getElementById("reveal-banner");
+      banner.classList.remove("border-l-sky-400", "border-l-emerald-400", "border-l-rose-400");
+      banner.classList.add(selectedCard === 1 ? "border-l-emerald-400" : "border-l-rose-400");
+
+      // Answer Label
+      const answerLabels = {
+        yes: "Yes, definitely (Upbeat)",
+        maybe: "Maybe / Neutral",
+        no: "No, not really (Drained / Less inclined)"
+      };
+      const badgeEl = document.getElementById("summary-answer-badge");
+      badgeEl.textContent = answerLabels[selectedSurveyAnswer];
+      badgeEl.className =
+        selectedSurveyAnswer === "yes"
+          ? "font-bold text-emerald-300 px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/40"
+          : selectedSurveyAnswer === "no"
+          ? "font-bold text-rose-300 px-2.5 py-0.5 rounded-full bg-rose-950 border border-rose-500/40"
+          : "font-bold text-sky-300 px-2.5 py-0.5 rounded-full bg-sky-950 border border-sky-500/40";
+
+      document.getElementById("summary-mood-score").textContent = `${moodVal} / 10`;
+
+      // Optional Reflection Output
+      const reflectionBox = document.getElementById("summary-reflection-box");
+      if (reflectionText) {
+        reflectionBox.classList.remove("hidden");
+        document.getElementById("summary-reflection-text").textContent = `"${reflectionText}"`;
+        document.getElementById("summary-sentiment-tag").textContent = analyzeSimulatedStatus(reflectionText);
+      } else {
+        reflectionBox.classList.add("hidden");
+      }
+
+      // Update Live Visitor Trend Bars
+      const pct1 = Math.round((exhibitStats[1].yes / exhibitStats[1].total) * 100);
+      const pct2 = Math.round((exhibitStats[2].yes / exhibitStats[2].total) * 100);
+
+      document.getElementById("bar-card1-pct").textContent = `${pct1}%`;
+      document.getElementById("bar-card1-fill").style.width = `${pct1}%`;
+      document.getElementById("bar-card2-pct").textContent = `${pct2}%`;
+      document.getElementById("bar-card2-fill").style.width = `${pct2}%`;
+
+      // Tailored Correlation Insight
+      const takeawayEl = document.getElementById("correlation-takeaway");
+      if (selectedCard === 1 && selectedSurveyAnswer === "yes") {
+        takeawayEl.innerHTML =
+          "<strong>Direct Match with the 2014 Study:</strong> Just like users in Facebook's negativity-reduced group, seeing mostly uplifting milestones increased your inclination to share positive news.";
+      } else if (selectedCard === 2 && selectedSurveyAnswer === "no") {
+        takeawayEl.innerHTML =
+          "<strong>Direct Match with the 2014 Study:</strong> Just like users in Facebook's positivity-reduced group, a feed heavy in grief, stress, and crisis dampened your desire to post something upbeat.";
+      } else {
+        takeawayEl.innerHTML =
+          "<strong>Subtle Contagion Effect:</strong> Even when individual users feel unaffected consciously, Kramer et al. (2014) found statistically significant shifts across 689,003 feeds—showing how small algorithmic nudges compound at massive scale.";
+      }
+
+      // Hint for trying the other card
+      const otherCardName = selectedCard === 1 ? "Card #2 (Feed B — 5 Negative : 2 Positive)" : "Card #1 (Feed A — 5 Positive : 2 Negative)";
+      document.getElementById("other-card-hint").textContent = `Reset the exhibit and pick ${otherCardName} to experience the opposite feed condition.`;
+    }
+
+    // =========================================================================
+    // NAVIGATION & RESET CONTROLS
+    // =========================================================================
+    function goToStep(stepNumber) {
+      for (let i = 1; i <= 4; i++) {
+        const section = document.getElementById(`step-${i}`);
+        const pill = document.getElementById(`pill-step-${i}`);
+
+        if (i === stepNumber) {
+          section.classList.remove("hidden");
+          pill.className =
+            "step-pill px-2.5 py-1 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition";
+        } else {
+          section.classList.add("hidden");
+          if (i < stepNumber) {
+            pill.className =
+              "step-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition";
+          } else {
+            pill.className =
+              "step-pill px-2.5 py-1 rounded-full text-xs font-medium bg-slate-900 text-slate-500 border border-slate-800 transition";
+          }
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetExhibit() {
+      selectedCard = null;
+      likedPosts = {};
+      selectedSurveyAnswer = null;
+
+      // Reset Step 1 Mystery Cards
+      [1, 2].forEach((num) => {
+        const card = document.getElementById(`card-btn-${num}`);
+        card.classList.remove("flipped");
+        card.style.opacity = "1";
+        card.style.pointerEvents = "auto";
+      });
+
+      // Reset Step 3 Survey Controls
+      document.querySelectorAll(".survey-option-btn").forEach((btn) => {
+        btn.classList.remove("border-sky-400", "bg-sky-950/40", "ring-2", "ring-sky-400/30");
+        btn.classList.add("border-slate-700/90", "bg-slate-900/70");
+        const radio = btn.querySelector(".option-radio");
+        radio.innerHTML = "";
+        radio.classList.remove("border-sky-400");
+        radio.classList.add("border-slate-500");
+      });
+      document.getElementById("mood-slider").value = 5;
+      updateMoodLabel(5);
+      document.getElementById("reflection-input").value = "";
+      document.getElementById("survey-error").classList.add("hidden");
+
+      goToStep(1);
+    }
+  </script>
+</body>
+</html>
